@@ -9,26 +9,30 @@ Building foundation for small enterprise network using Proxmox platform with pfS
 **Task**: Ping from fw01 to champlain.edu
 - Select option 8 for shell access on fw01
 - Execute: `ping champlain.edu`
-- Screenshot successful ping results
-- Type `exit` to leave shell
+
+successful ping results
+<img width="550" height="183" alt="image" src="https://github.com/user-attachments/assets/10a89575-e40f-414b-bdc5-73307292ab9b" />
+
 
 ### Deliverable 2: PowerShell Commands on wks01 (2 points)
-**Required Commands**:
+**Commands**:
 ```powershell
 whoami
 hostname  
 ping -n 1 google.com
 ipconfig
 ```
-**Task**: Screenshot showing all outputs in PowerShell
+outputs in PowerShell on wks01
+<img width="1207" height="406" alt="image" src="https://github.com/user-attachments/assets/7a73a281-f677-4be2-a2ae-805eff1751cf" />
 
 ### Deliverable 3: Web Navigation (2 points)
-- Navigate to champlain.edu using Chrome on wks01
-- Screenshot must include VM window banner
+champlain.edu using Chrome on wks01
+<img width="1460" height="635" alt="image" src="https://github.com/user-attachments/assets/a80eb059-291b-4e60-bedd-7ebd04ad44e1" />
 
 ### Deliverable 4: Traceroute Analysis (1 point)
-- Command: `tracert champlain.edu -h 3`
-- Screenshot showing packet routing from private LAN to WAN (hops 1-3)
+- Command: `tracert -h 3 champlain.edu`
+packet routing from private LAN to WAN 
+<img width="1359" height="343" alt="image" src="https://github.com/user-attachments/assets/3c9ed43b-c494-4485-8b0f-6d0970d38db7" />
 
 ### Deliverable 5: Technical Reflection (1 point)
 **Unfamiliar Terms/Concepts:**
