@@ -9,10 +9,11 @@ Building foundation for small enterprise network using Proxmox platform with pfS
 ### Deliverable 1: Router Ping Test (3 points)
 **Task**: Ping from fw01 to champlain.edu
 - Select option 8 for shell access on fw01
-- Execute: `ping champlain.edu`
+- Execute: `ping -c 1 champlain.edu`
 
 successful ping results
-<img width="550" height="183" alt="image" src="https://github.com/user-attachments/assets/10a89575-e40f-414b-bdc5-73307292ab9b" />
+<img width="803" height="154" alt="image" src="https://github.com/user-attachments/assets/5dfc3ce2-68ca-4467-bed7-6b9f6fdbb49b" />
+
 
 
 ### Deliverable 2: PowerShell Commands on wks01 (2 points)
