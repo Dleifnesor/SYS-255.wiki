@@ -26,8 +26,13 @@
 
 ## Active Directory Domain Services Installation
 
+<img width="1023" height="727" alt="image" src="https://github.com/user-attachments/assets/7015c6ff-e9ab-45f7-8715-855224b914f2" />
+
 ### Role Installation Process
 1. **Server Manager → Add Roles and Features**
+
+<img width="1022" height="344" alt="image" src="https://github.com/user-attachments/assets/c25ef8e7-0f24-4d54-aa6f-b7a5c6668260" />
+
 2. **Selected:** Active Directory Domain Services
 3. **Added Features:** Automatically included dependencies
 4. **Restart:** Selected restart destination server option
@@ -45,19 +50,29 @@
 
 ## DNS Configuration
 
+<img width="727" height="505" alt="image" src="https://github.com/user-attachments/assets/d3277f93-2275-48cc-937a-9adc6b9f1ffd" />
+
 ### DNS Records Added
 1. **Forward Lookup Zone:** [yourname].local
    - Created A record for fw01 → 10.0.5.2
+
+<img width="759" height="400" alt="image" src="https://github.com/user-attachments/assets/a2ad46c4-3020-49da-ba80-9b88a042711b" />
+
    - Enabled PTR record creation
+
 
 2. **Reverse Lookup Zone:** 5.0.10.in-addr.arpa
    - Network ID: 10.0.5
    - Created PTR records for fw01 and ad01
 
+<img width="752" height="408" alt="image" src="https://github.com/user-attachments/assets/f60e7cb6-3165-4721-b7f1-c37bfe616e6d" />
+
 ### DNS Manager Usage
 - Accessed via Server Manager → DNS → AD01
 - Verified hostname resolution capabilities
 - Confirmed reverse DNS functionality
+
+<img width="1911" height="674" alt="image" src="https://github.com/user-attachments/assets/b2a03b40-974b-41ae-9532-8896620f4654" />
 
 ## User Account Creation
 
@@ -82,6 +97,12 @@
 
 ### Domain Join Process
 1. **System Properties → Change**
+
+<img width="392" height="213" alt="image" src="https://github.com/user-attachments/assets/67806143-da8e-4c72-9c92-4f86a0fcabe0" />
+
+
+<img width="417" height="469" alt="image" src="https://github.com/user-attachments/assets/f6e9bacd-1dba-47d4-9eee-9d896eb53644" />
+
 2. **Domain:** [yourname].local
 3. **Credentials:** Domain administrator account
 4. **Result:** Successfully welcomed to domain
@@ -116,12 +137,14 @@ hostname                 # Workstation name
 4. **Security:** Avoid shared accounts, use named accounts for accountability
 
 ### Common Pitfalls Avoided
-- ⚠️ Set hostname before domain controller promotion
-- ⚠️ Use strong passwords for administrator accounts  
-- ⚠️ Configure DNS properly on client systems
-- ⚠️ Understand difference between local and domain accounts
+-  Set hostname before domain controller promotion
+- Use strong passwords for administrator accounts  
+-  Configure DNS properly on client systems
+-  Understand difference between local and domain accounts
 
 ## Troubleshooting Notes
+
+**USE THE RIGHT PROXMOX NETWORK ADAPTERS!!!!!!!!!!!!!!!!!!!**
 
 ### DNS Issues
 - If hostname resolution fails, verify DNS server settings
@@ -136,33 +159,13 @@ hostname                 # Workstation name
 ## Lab Deliverables Status
 
 - [ ] **Deliverable 1:** Screenshot of WKS01 in AD Users and Computers
+
+<img width="969" height="602" alt="image" src="https://github.com/user-attachments/assets/a34ce1e8-4f21-4d98-8b24-607e37dbbe85" />
+
 - [ ] **Deliverable 2:** Screenshot of two new domain users
+
+<img width="817" height="439" alt="image" src="https://github.com/user-attachments/assets/5a5b433a-5833-4f4a-9ba2-09eb880ca28c" />
+
 - [ ] **Deliverable 3:** Screenshot of nslookup and system commands
-- [ ] **Deliverable 4:** Submission guidelines compliance
-- [ ] **Deliverable 5:** Tech Journal entry (this document)
 
-## Reflection
-
-### What Went Well
-- [Document your successes]
-
-### Challenges Encountered  
-- [Document any issues and how you resolved them]
-
-### Skills Developed
-- Windows Server 2019 configuration
-- Active Directory Domain Services setup
-- DNS server configuration and management
-- Domain controller promotion process
-- User account creation and management
-- Network troubleshooting
-
-## Next Steps
-- Prepare for subsequent labs building on this AD infrastructure
-- Review Group Policy concepts for future implementation
-- Study additional DNS record types and configurations
-
----
-**Lab Completion Date:** [Insert Date]  
-**Total Time Invested:** [Insert Time]  
-**Lab Status:** [Complete/In Progress/Pending Review]
+<img width="480" height="474" alt="image" src="https://github.com/user-attachments/assets/223d790c-c807-4236-a8fd-1e7ab39ad89c" />
