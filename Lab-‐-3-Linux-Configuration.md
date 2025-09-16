@@ -22,7 +22,7 @@
 - **Gateway:** 10.0.5.2
 - **DNS:** 10.0.5.5 (pointing to ad01)
 - **Search Domain:** DanielR.local
-- **Hostname:** dhcp01-DanielR
+- **Hostname:** dhcp01
 
 **Configuration Method:**
 - Used `nmtui` (Network Manager Text User Interface)
@@ -65,7 +65,7 @@ ping fw01            # Firewall/gateway
 ### DNS Records on ad01
 **Added Records:**
 1. **A Record:** dhcp01-DanielR → 10.0.5.3
-2. **PTR Record:** 10.0.5.3 → dhcp01-DanielR.DanielR.local
+2. **PTR Record:** 10.0.5.3 → dhcp01.DanielR.local
 
 **Configuration Location:**
 - **Forward Zone:** DanielR.local
