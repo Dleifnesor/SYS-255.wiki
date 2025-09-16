@@ -273,10 +273,6 @@ journalctl --since today    # Today's logs
 
 one benefit is the ability to see which user accessed the terminal, but improper permissions could allow an actor to see the exact commands used on a system.
 
-- [ ] **Deliverable 6:** Submission guidelines compliance
-
-- [ ] **Deliverable 7:** Tech Journal entry with 3 new commands
-
 ## Troubleshooting Notes
 
 ### Common Issues
