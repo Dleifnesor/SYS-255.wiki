@@ -1,8 +1,5 @@
 # Tech Journal - Lab03: Linux Configuration (RockyOS)
 
-## Lab Overview
-**Date:** [Insert Date]  
-**Lab:** Lab03 - Linux Configuration  
 **Objective:** Configure RockyOS system (dhcp01) and integrate with existing Windows domain infrastructure  
 **Environment:** Heterogeneous network with Windows and Linux systems
 
@@ -79,6 +76,9 @@ ping fw01            # Firewall/gateway
 ```cmd
 ping dhcp01          # Should resolve using short hostname
 ```
+
+<img width="492" height="265" alt="image" src="https://github.com/user-attachments/assets/d0fed54b-17eb-43b7-a898-59c074879523" />
+
 - Tests domain integration
 - Verifies DNS search domain functionality
 
@@ -95,6 +95,8 @@ ping dhcp01          # Should resolve using short hostname
 ```cmd
 ssh SSnape@dhcp01
 ```
+
+<img width="893" height="219" alt="image" src="https://github.com/user-attachments/assets/e2a98f1c-167d-4602-a06c-910205041730" />
 
 **Security Benefits:**
 - Encrypted communication
@@ -269,7 +271,7 @@ journalctl --since today    # Today's logs
 
 - [ ] **Deliverable 5:** Bash history security analysis (pro/con + clear command)
 
-one benefit is the ability to see which user accessed the terminal, but improper permissions could allow an actor to see the exact commands used on a system
+one benefit is the ability to see which user accessed the terminal, but improper permissions could allow an actor to see the exact commands used on a system.
 
 - [ ] **Deliverable 6:** Submission guidelines compliance
 
