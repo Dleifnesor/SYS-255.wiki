@@ -249,11 +249,30 @@ journalctl --since today    # Today's logs
 ## Lab Deliverables Status
 
 - [ ] **Deliverable 1:** Screenshot of successful pings (google.com, ad01, fw01)
+
+<img width="851" height="477" alt="image" src="https://github.com/user-attachments/assets/f7436b0f-4c5b-4fe2-80e0-4a99e21949c9" />
+
 - [ ] **Deliverable 2:** Screenshot of ping to dhcp01 using short hostname from WKS01
+
+<img width="583" height="274" alt="image" src="https://github.com/user-attachments/assets/f31b461c-dfc2-4b5d-b280-c6bcbe5c0639" />
+
+
 - [ ] **Deliverable 3:** Screenshot of successful SSH session from WKS01
+
+<img width="718" height="203" alt="image" src="https://github.com/user-attachments/assets/1119926e-c352-4228-a1ac-e6a803403aa5" />
+
+
 - [ ] **Deliverable 4:** First 10 commands from history output
+
+<img width="371" height="176" alt="image" src="https://github.com/user-attachments/assets/82b9d72d-8cc0-472b-8f67-f928e66d5436" />
+
+
 - [ ] **Deliverable 5:** Bash history security analysis (pro/con + clear command)
+
+one benefit is the ability to see which user accessed the terminal, but improper permissions could allow an actor to see the exact commands used on a system
+
 - [ ] **Deliverable 6:** Submission guidelines compliance
+
 - [ ] **Deliverable 7:** Tech Journal entry with 3 new commands
 
 ## Troubleshooting Notes
