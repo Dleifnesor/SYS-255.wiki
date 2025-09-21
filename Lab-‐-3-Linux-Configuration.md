@@ -3,7 +3,7 @@
 **Objective:** Configure RockyOS system (dhcp01) and integrate with existing Windows domain infrastructure  
 **Environment:** Heterogeneous network with Windows and Linux systems
 
-## Pre-Lab Setup
+## Pre-Lab Setup 
 - **Prerequisites:** Lab02 completed (AD DS and DNS functional)
 - **New System:** dhcp01 (RockyOS) 
 - **Integration:** Linux system in Windows domain environment
