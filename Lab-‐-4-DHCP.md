@@ -69,47 +69,19 @@ nano dhcpd.conf
 Replace the contents of `/etc/dhcp/dhcpd.conf` with:
 
 ```bash
-# DHCP configuration for DanielR.local domain
-# Global parameters
-option domain-name "DanielR.local";
-option domain-name-servers 10.0.5.2;
 
-default-lease-time 600;
-max-lease-time 7200;
+# DHCP Server Configuration file.
+# see /usr/share/doc/dhcp-server/dhcpd.conf.example
+# see dhcpd.conf(5) man page
 
-# Use this to enable / disable dynamic dns updates globally
-ddns-update-style none;
-
-# If this DHCP server is the official DHCP server for the local
-# network, the authoritative directive should be uncommented.
-authoritative;
-
-# Use this to send dhcp log messages to a different log file
-log-facility local7;
-
-# Network subnet configuration
 subnet 10.0.5.0 netmask 255.255.255.0 {
-    range 10.0.5.10 10.0.5.50;
-    option routers 10.0.5.1;
-    option broadcast-address 10.0.5.255;
-    option domain-name-servers 10.0.5.2;
+    option routers 10.0.5.2;
+    option subnet-mask 255.255.255.0;
     option domain-name "DanielR.local";
+    option domain-name-servers 10.0.5.5;
+    range 10.0.5.101 10.0.5.125;
 }
 ```
-
-**Configuration Breakdown:**
-- `option domain-name`: Sets domain to "DanielR.local"
-- `option domain-name-servers`: DNS server IP (AD01)
-- `default-lease-time 600`: Default lease time (10 minutes)
-- `max-lease-time 7200`: Maximum lease time (2 hours)
-- `authoritative`: This server is the official DHCP server
-- `range 10.0.5.10 10.0.5.50`: IP address pool
-- `option routers`: Default gateway
-- `option broadcast-address`: Network broadcast address
-
-### Save and Exit
-- **For nano**: `Ctrl+X`, then `Y`, then `Enter`
-- **For vi**: `Esc`, then `:wq`, then `Enter`
 
 ---
 
