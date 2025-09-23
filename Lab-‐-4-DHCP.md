@@ -177,13 +177,14 @@ exit
 # Display detailed IP configuration
 ipconfig /all
 ```
+<img width="1534" height="946" alt="image" src="https://github.com/user-attachments/assets/12be7af9-c928-46fb-9ddb-3c5da304f290" />
 
 **Expected Results:**
 - **DHCP Enabled:** Yes
 - **DHCP Server:** 10.0.5.3
 - **IP Address:** 10.0.5.10 (first in range)
 - **Subnet Mask:** 255.255.255.0
-- **Default Gateway:** 10.0.5.1
+- **Default Gateway:** 10.0.5.2
 - **DNS Servers:** 10.0.5.2
 - **Primary DNS Suffix:** DanielR.local
 
@@ -205,6 +206,7 @@ sudo journalctl -u dhcpd | grep -i offer
 sudo journalctl -u dhcpd | grep -i request
 sudo journalctl -u dhcpd | grep -i ack
 ```
+<img width="1438" height="541" alt="image" src="https://github.com/user-attachments/assets/0ea46850-0a3f-4d1c-8028-809f3c976e18" />
 
 **Command Breakdown:**
 - `cat /var/log/messages`: Display system log file
@@ -251,6 +253,8 @@ sudo journalctl -u dhcpd | grep -i ack
 
 📸 **Take screenshot showing all 4 DHCP messages in Wireshark**
 
+<img width="1252" height="525" alt="image" src="https://github.com/user-attachments/assets/7c8a2d49-4248-4e95-aff3-2ed34ca1100c" />
+
 ---
 
 ## Deliverable 4: Modify Lease Times
@@ -272,6 +276,10 @@ max-lease-time 7200;
 default-lease-time 3600;    # 1 hour (3600 seconds)
 max-lease-time 14400;       # 4 hours (14400 seconds)
 ```
+<img width="478" height="328" alt="image" src="https://github.com/user-attachments/assets/ec1d38c9-0814-4453-8267-83d642927fbf" />
+
+<img width="588" height="337" alt="image" src="https://github.com/user-attachments/assets/3139a2ac-a75f-4c36-b074-54f332e312dd" />
+
 
 ### Restart DHCP Service
 
