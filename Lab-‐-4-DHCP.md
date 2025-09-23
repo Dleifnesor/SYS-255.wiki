@@ -22,7 +22,7 @@ Configure a Linux DHCP service on dhcp01.DanielR.local to automatically assign I
 3. **Connect to DHCP01**
    ```powershell
    # Option 1: PowerShell SSH
-   ssh username@dhcp01.DanielR.local
+   ssh DanielR@dhcp01.DanielR.local
    
    # Option 2: Use PuTTY with GUI interface
    ```
@@ -67,6 +67,9 @@ nano dhcpd.conf
 ### DHCP Configuration Content
 
 Replace the contents of `/etc/dhcp/dhcpd.conf` with:
+
+<img width="676" height="572" alt="image" src="https://github.com/user-attachments/assets/46f4ec5a-0e65-4201-a937-cc292d9e39ca" />
+
 
 ```bash
 
@@ -345,7 +348,10 @@ option bootfile-name "pxeboot.bin";
 - Analyze Option fields in DHCP packets
 - Document how different options appear in packet details
 
-📝 **Document findings in tech journal with screenshots**
+Wireshark details for the set ip
+
+<img width="510" height="305" alt="image" src="https://github.com/user-attachments/assets/08ac5250-96f5-46ce-afbc-04abcbb29d89" />
+
 
 ---
 
