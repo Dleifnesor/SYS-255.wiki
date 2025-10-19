@@ -39,6 +39,8 @@ Other user > DanielR\daniel-adm
 ```
 **Reasoning**: Use domain admin account (not local admin) for AD-integrated management tasks.
 
+<img width="820" height="460" alt="image" src="https://github.com/user-attachments/assets/02bac1ec-53f4-415e-8c97-8cf36340c899" />
+
 ---
 
 ## RSAT Configuration (AD02)
