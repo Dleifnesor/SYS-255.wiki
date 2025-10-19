@@ -172,14 +172,30 @@ New-GPO -Name "Map Sales Drive" -Comment "Maps S: drive to Sales share for Sales
 
 # Link to appropriate OU
 New-GPLink -Name "Map Sales Drive" -Target "OU=SYS255,DC=DanielR,DC=local"
-
-# Configure drive mapping (requires Group Policy Management Editor)
-# User Configuration > Preferences > Windows Settings > Drive Maps
-# Action: Create
-# Location: \\FS01-Daniel\Sales
-# Drive Letter: S:
-# Common tab > Item-level targeting > Add > Security Group > Sales-Users
 ```
+# Configure drive mapping (requires Group Policy Management Editor)
+
+<img width="922" height="626" alt="image" src="https://github.com/user-attachments/assets/16be030a-d3e3-49db-83d6-58c578b8ae9b" />
+
+# User Configuration > Preferences > Windows Settings > Drive Maps
+
+<img width="429" height="512" alt="image" src="https://github.com/user-attachments/assets/b12bd2ea-b588-474e-a804-fe4b5779805b" />
+
+# Action: Create
+
+<img width="629" height="313" alt="image" src="https://github.com/user-attachments/assets/19e77af4-f9fb-4e7b-9a26-67729fd182f7" />
+
+# Location: \\FS01-Daniel\Sales
+
+<img width="395" height="447" alt="image" src="https://github.com/user-attachments/assets/e06d2105-1a03-440b-8dd5-7fb26cf85afa" />
+
+# Drive Letter: S:
+
+# Common tab > Item-level targeting > Add > Security Group > Sales-Users
+<img width="242" height="118" alt="image" src="https://github.com/user-attachments/assets/60158b79-ba2d-4622-94e2-5e1c19fd2e34" />
+
+<img width="853" height="479" alt="image" src="https://github.com/user-attachments/assets/5ac38e56-983c-4109-a302-b5ccbe47bd6b" />
+
 **Reasoning**: GPO preferences allow dynamic drive mapping based on group membership. Item-level targeting ensures only Sales-Users receive the mapping.
 
 ### Force Group Policy Update
@@ -215,3 +231,110 @@ gpresult /h C:\gpreport.html
 **RSAT (Remote Server Administration Tools)**:
 - Allows management of remote servers from a workstation or another server
 - Includes Server Manager, AD tools, DNS/DHCP management, and role-specific tools
+
+
+### Deliverable 1: sconfig Configuration Screenshot
+**Requirement**: Show the sconfig command after setting the network, computer name, update settings, and joining the AD domain.
+
+**What to capture**:
+- Run `sconfig` on FS01-Daniel
+- Screenshot should show:
+  - Computer name: FS01-Daniel
+  - Domain: DanielR.local
+  - Network settings: Static IP 10.0.5.8
+  - DNS configuration
+  - Windows Update settings
+
+---
+
+### Deliverable 2: Server Manager - All Servers View
+**Requirement**: Provide a screenshot that shows from AD02, you have access to FS01 and AD02.
+
+**What to capture**:
+- Open Server Manager on AD02
+- Navigate to All Servers
+- Screenshot should display both:
+  - AD02
+  - FS01-Daniel
+- Both servers should show as manageable/connected
+
+---
+
+### Deliverable 3: File Server Resource Manager Connection
+**Requirement**: Take a screenshot of the FSRM and VM banner.
+
+**What to capture**:
+- From AD02, open File Server Resource Manager
+- Connect to FS01-Daniel
+- Navigate to Files and Storage Services > Servers
+- Screenshot should show:
+  - FSRM interface with FS01-Daniel connected
+  - VM banner visible in the screenshot
+
+---
+
+### Deliverable 4: Share Access Testing
+**Requirement**: Test access to `\\FS01-Daniel\Sales` while alternately logged into WSK02 as Bob and as Alice. Provide screenshots showing that Alice can write and read from `\\FS01-Daniel\Sales` and that Bob cannot.
+
+**What to capture - Alice Test**:
+```
+1. Login to WSK02 as DanielR\Alice
+2. Open File Explorer
+3. Navigate to \\FS01-Daniel\Sales
+4. Create a test file (e.g., "Alice_Test.txt")
+5. Screenshot showing successful file creation
+```
+
+**What to capture - Bob Test**:
+```
+1. Logout and login to WSK02 as DanielR\Bob
+2. Open File Explorer
+3. Attempt to navigate to \\FS01-Daniel\Sales
+4. Screenshot showing "Access Denied" or permission error
+```
+
+**Why this works**:
+- Alice is member of Sales-Users group → Has Full Control
+- Bob is NOT member of Sales-Users group → Access Denied
+- Verify with: `Get-ADGroupMember -Identity "Sales-Users"`
+
+---
+
+### Deliverable 5: Group Policy Drive Mapping
+**Requirement**: Research and create a Group Policy to map the S:\ drive to the `\\FS01-Daniel\Sales` share for all users in the Sales-Users group, and then document this process in your tech-journal.
+
+**Part A: gpresults Screenshot**
+```powershell
+# Login to WSK02 as Alice
+gpupdate /force
+gpresult /h C:\gpreport.html
+# Open gpreport.html in browser
+```
+**What to capture**:
+- Screenshot of gpresult showing "Map Sales Drive" GPO applied
+- Should show under "Applied Group Policy Objects"
+
+**Part B: Mapped Drive Screenshot**
+**What to capture**:
+- File Explorer showing S: drive mapped to `\\FS01-Daniel\Sales`
+- Can be captured from This PC view
+- Should show as Alice (Sales-Users member)
+
+**GPO Configuration Summary**:
+```
+Group Policy Management Console:
+1. Create new GPO: "Map Sales Drive"
+2. Edit GPO
+3. User Configuration > Preferences > Windows Settings > Drive Maps
+4. New > Mapped Drive
+   - Action: Create
+   - Location: \\FS01-Daniel\Sales
+   - Label as: Sales Share
+   - Drive Letter: S:
+   - Common tab:
+     - Item-level targeting: Checked
+     - Targeting > New Item > Security Group
+     - Group: DanielR\Sales-Users
+5. Link GPO to OU=SYS255,DC=DanielR,DC=local
+6. Verify with gpupdate /force and gpresult
+```
