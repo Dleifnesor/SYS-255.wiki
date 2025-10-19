@@ -112,8 +112,12 @@ Install-WindowsFeature -Name FS-Resource-Manager -ComputerName FS01-Daniel -Incl
 ## Share Creation and Permissions
 
 ### Create SMB Share via Server Manager
-```
+
 Server Manager > File and Storage Services > Shares > New Share
+
+<img width="1267" height="456" alt="image" src="https://github.com/user-attachments/assets/33d9a31e-3b70-4194-83d2-9868b6cda8e5" />
+
+```
 - Profile: SMB Share - Quick
 - Server: FS01-Daniel
 - Share name: Sales
