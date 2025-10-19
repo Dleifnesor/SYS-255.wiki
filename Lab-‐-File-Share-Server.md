@@ -165,7 +165,7 @@ Set-Acl "C:\Shares\Sales" $acl
 
 ## Group Policy for Drive Mapping
 
-### Create GPO for Drive Mapping
+### Create GPO for Drive Mapping (ad)
 ```powershell
 # Create new GPO
 New-GPO -Name "Map Sales Drive" -Comment "Maps S: drive to Sales share for Sales-Users"
