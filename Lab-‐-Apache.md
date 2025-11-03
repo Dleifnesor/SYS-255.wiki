@@ -70,13 +70,13 @@ search DanielR.local
 
 ```bash
 # Create user (replace 'username' with your name)
-sudo useradd -m username
+sudo useradd -m DanielR
 
 # Set password
-sudo passwd username
+sudo passwd DanielR
 
 # Add to wheel group for sudo access
-sudo usermod -aG wheel username
+sudo usermod -aG wheel DanielR
 ```
 
 ---
@@ -113,7 +113,7 @@ sudo systemctl restart sshd
 exit
 
 # SSH back in as your named user
-ssh username@10.0.5.10
+ssh DanielR@10.0.5.10
 ```
 
 ---
@@ -131,7 +131,7 @@ ssh username@10.0.5.10
 
 ```bash
 # Login as named user
-ssh username@10.0.5.10
+ssh DanielR@10.0.5.10
 
 # Show current user and hostname
 whoami
@@ -563,7 +563,7 @@ sudo authselect select sssd with-mkhomedir --force
 
 ```bash
 # Allow specific domain users or groups
-sudo realm permit username@DanielR.local
+sudo realm permit DanielR@DanielR.local
 
 # Or allow all domain users
 sudo realm permit --all
@@ -583,10 +583,10 @@ sudo realm permit -g 'Domain Admins@DanielR.local'
 exit
 
 # SSH to web01 as domain user
-ssh username@DanielR.local@10.0.5.10
+ssh DanielR@DanielR.local@10.0.5.10
 
 # Or use fully qualified username
-ssh 'username@DanielR.local'@web01.DanielR.local
+ssh 'DanielR@DanielR.local'@web01.DanielR.local
 ```
 
 **Once logged in, execute**:
@@ -605,7 +605,7 @@ pwd
 - SSH login prompt with domain username
 - Output of `id` command (showing domain groups)
 - Output of `whoami` command (showing domain\username)
-- Output of `pwd` command (showing /home/username@DanielR.local)
+- Output of `pwd` command (showing /home/DanielR@DanielR.local)
 
 ---
 
@@ -856,7 +856,7 @@ sudo firewall-cmd --get-active-zones
 # Domain troubleshooting
 sudo realm list
 sudo sssctl domain-status DanielR.local
-id username@DanielR.local
+id DanielR@DanielR.local
 ```
 
 ### Configuration File Locations
