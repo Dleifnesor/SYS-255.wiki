@@ -135,6 +135,9 @@ sudo grep -A 2 -B 2 -E "test=1|totallyexist.html" /var/log/httpd/access_log
 sudo cat -n /var/log/httpd/access_log | tail -50
 ```
 
+<img width="1282" height="119" alt="image" src="https://github.com/user-attachments/assets/141493e6-2052-40ae-b9fd-278f10878222" />
+
+
 ### Using Rocky's Log Viewer (Alternative)
 
 If using a GUI log viewer:
