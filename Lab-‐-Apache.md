@@ -86,8 +86,6 @@ sudo usermod -aG wheel DanielR
 
 ### Disable Root Login via SSH
 
-> **⚠️ Security Warning**: Red Hat-based Linux servers often ship with SSH enabled. A known "root" user with remote login capability presents a significant security vulnerability that must be addressed before the system is internet-accessible.
-
 ```bash
 # Edit SSH daemon configuration
 sudo nano /etc/ssh/sshd_config
@@ -296,8 +294,6 @@ From Windows workstation:
 
 ### 1. Install PHP
 
-> **💡 Note**: Dynamic web applications are powered by scripting languages like PHP. Apache must be restarted after installing PHP.
-
 ```bash
 # Install PHP and required modules
 sudo dnf install php php-common php-cli -y
@@ -416,8 +412,6 @@ From Windows workstation:
 
 ### Overview
 
-> **💡 Important**: Joining a Linux system to Windows Active Directory enables centralized account management and security. This eliminates the need to maintain separate credential stores on each Linux system.
-
 **Prerequisites**:
 - Time synchronization between Linux and Windows servers
 - DNS properly configured to resolve domain controller
@@ -437,7 +431,7 @@ sudo yum install realmd sssd oddjob oddjob-mkhomedir adcli samba-common samba-co
 
 ### 2. Verify Time Synchronization
 
-> **⚠️ Critical**: Time must be consistent across Windows and Linux systems. Kerberos authentication will fail if time drift exceeds 5 minutes.
+> Time must be consistent across Windows and Linux systems. Kerberos authentication will fail if time drift exceeds 5 minutes.
 
 ```bash
 # Check current time
