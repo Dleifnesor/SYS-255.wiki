@@ -482,10 +482,8 @@ DanielR.local
 
 ```bash
 # Join the domain
-sudo realm join --user=administrator@DanielR.local DanielR.local
+sudo realm join --user=administrator@DANIELR.LOCAL DANIELR.LOCAL
 
-# Or if you have a different admin account
-# sudo realm join --user=DanielR@DanielR.local DanielR.local
 
 # Enter the domain administrator password when prompted
 ```
@@ -632,17 +630,7 @@ pwd
 
 ## Deliverable 8: Tech Log - Linux Domain Join
 
-**Task**: Create a comprehensive tech log entry documenting the Linux Active Directory domain join process.
-
-**Suggested Wiki/Blog Structure**:
-
 ```markdown
-# Linux Active Directory Domain Join - Technical Documentation
-
-## Overview
-Documentation of joining RHEL-based web server (web02) to Windows 
-Active Directory domain (DanielR.local).
-
 ## Environment
 - **Linux Server**: web02 (10.0.5.10)
 - **Domain**: DanielR.local
@@ -684,15 +672,9 @@ Active Directory domain (DanielR.local).
 - Additional resources
 ```
 
-**Provide URL to your published tech log entry.**
-
 ---
 
-## Deliverable 9: Tech Log - Apache Installation and Firewall
-
-**Task**: Create a tech log entry on Apache installation and firewall-cmd configuration.
-
-**Suggested Structure**:
+## Tech Log - Apache Installation and Firewall
 
 ```markdown
 # Apache HTTP Server Installation and Configuration
@@ -703,7 +685,6 @@ and firewall setup on RHEL-based system.
 
 ## Environment
 - **Server**: web02 (10.0.5.10)
-- **OS**: Red Hat Enterprise Linux 8/9
 - **Web Server**: Apache HTTP Server (httpd)
 
 ## Installation Process
@@ -812,22 +793,6 @@ sudo tail -f /var/log/httpd/error_log
 **Provide URL to your published tech log entry.**
 
 ---
-
-## Deliverables Checklist
-
-- [ ] **Deliverable 1**: Screenshot of SSH login, sudo elevation, nslookup, and ping test
-- [ ] **Deliverable 2**: Output of `firewall-cmd --list-all`
-- [ ] **Deliverable 3**: Screenshot of browser accessing default Apache page by hostname
-- [ ] **Deliverable 4**: Screenshot of browser displaying custom index.html by hostname
-- [ ] **Deliverable 5**: Screenshot showing PHP code and rendered PHP test page
-- [ ] **Deliverable 6**: Screenshot of domain user SSH login with id, whoami, pwd output
-- [ ] **Deliverable 7**: Screenshot of web01 in Active Directory Users and Computers
-- [ ] **Deliverable 8**: URL to tech log entry on Linux Domain Join
-- [ ] **Deliverable 9**: URL to tech log entry on Apache installation and firewall-cmd
-
----
-
-## Additional Resources
 
 ### Useful Commands
 
@@ -1014,8 +979,3 @@ sudo systemctl status httpd sshd sssd firewalld
 ```
 
 ---
-
-**Lab Completion**: Verify all deliverables are completed and submitted according to course requirements.
-
-**Last Updated**: November 2025  
-**Version**: 1.0
