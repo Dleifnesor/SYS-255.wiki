@@ -231,7 +231,7 @@ LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" combine
 | 8 | Referer | `-` | `-` |
 | 9 | User Agent (Browser Type) | `Mozilla/5.0 (Windows NT 10.0; Win64; x64)...` | `Mozilla/5.0 (Windows NT 10.0; Win64; x64)...` |
 
-**⚠️ Note**: Replace the example values above with the actual values from YOUR log entries!
+** Note**: Replace the example values above with the actual values from YOUR log entries!
 
 ### Field Descriptions
 
@@ -548,14 +548,14 @@ sudo chmod 644 /var/log/httpd/access_log
 
 ## Deliverables Summary
 
-### ✅ Deliverable 1: Log Screenshot
+###  Deliverable 1: Log Screenshot
 - [ ] Screenshot showing both log entries
 - [ ] One entry with `?test=1` (HTTP 200)
 - [ ] One entry with `totallyexist.html` (HTTP 404)
 - [ ] Command or tool used is visible
 - [ ] Full log lines are readable
 
-### ✅ Deliverable 2: Log Field Analysis Table
+###  Deliverable 2: Log Field Analysis Table
 - [ ] Table completed with all 11+ fields
 - [ ] Values extracted from YOUR actual log entries
 - [ ] Both successful and unsuccessful request data
