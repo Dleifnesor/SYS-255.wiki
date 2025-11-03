@@ -15,7 +15,7 @@
 
 This lab guides you through setting up a RHEL-based web server with the following configurations:
 
-- **Server Name**: web01-yourname
+- **Server Name**: web01-DanielR
 - **IP Address**: 10.0.5.10
 - **Domain**: DanielR.local
 - **Domain Controller**: 10.0.5.6
@@ -34,7 +34,7 @@ This lab guides you through setting up a RHEL-based web server with the followin
 
 ```bash
 # Set the hostname
-sudo hostnamectl set-hostname web01-yourname
+sudo hostnamectl set-hostname web01
 
 # Verify the change
 hostnamectl
@@ -49,7 +49,7 @@ sudo nano /etc/hosts
 
 Add the following entries:
 ```
-10.0.5.10    web01-yourname.DanielR.local    web01-yourname
+10.0.5.10    web01.DanielR.local    web01
 10.0.5.6     ad02.DanielR.local              ad02
 ```
 
@@ -236,7 +236,7 @@ sudo systemctl status httpd
 
 From Windows workstation:
 1. Open web browser
-2. Navigate to: `http://web01-yourname` or `http://web01-yourname.DanielR.local`
+2. Navigate to: `http://web01` or `http://web01.DanielR.local`
 3. You should see the default Apache test page
 
 **Provide screenshot showing the default Apache page with hostname in address bar.**
@@ -258,12 +258,12 @@ Add the following content:
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Welcome to web01-yourname</title>
+    <title>Welcome to web01</title>
 </head>
 <body>
-    <h1>Welcome to web01-yourname.DanielR.local</h1>
+    <h1>Welcome to web01.DanielR.local</h1>
     <p>Apache HTTP Server is running successfully!</p>
-    <p>Hostname: web01-yourname</p>
+    <p>Hostname: web01</p>
     <p>Domain: DanielR.local</p>
 </body>
 </html>
@@ -281,7 +281,7 @@ sudo systemctl restart httpd
 **Task**: Browse to web01 by hostname and display custom page.
 
 From Windows workstation:
-1. Refresh browser at: `http://web01-yourname`
+1. Refresh browser at: `http://web01`
 2. You should see your custom welcome message
 
 **Provide screenshot showing:**
@@ -333,7 +333,7 @@ sudo nano /var/www/html/test.php
 <!DOCTYPE html>
 <html>
 <head>
-    <title>PHP Test - web01-yourname</title>
+    <title>PHP Test - web01</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -401,7 +401,7 @@ sudo systemctl status httpd
 **Task**: Display PHP code and rendered output.
 
 From Windows workstation:
-1. Navigate to: `http://web01-yourname/test.php`
+1. Navigate to: `http://web01/test.php`
 2. Verify PHP information is displayed correctly
 
 **Provide screenshot showing:**
@@ -586,7 +586,7 @@ exit
 ssh username@DanielR.local@10.0.5.10
 
 # Or use fully qualified username
-ssh 'username@DanielR.local'@web01-yourname.DanielR.local
+ssh 'username@DanielR.local'@web01.DanielR.local
 ```
 
 **Once logged in, execute**:
@@ -616,13 +616,13 @@ pwd
 **On Domain Controller (ad02)**:
 1. Open **Active Directory Users and Computers** (dsa.msc)
 2. Navigate to: **DanielR.local** → **Computers**
-3. Locate **web01-yourname** in the computer list
+3. Locate **web01** in the computer list
 
 **Provide screenshot showing**:
 - Active Directory Users and Computers window
 - Computers container expanded
-- web01-yourname computer object visible
-- Properties of web01-yourname (optional, showing DNS name)
+- web01 computer object visible
+- Properties of web01 (optional, showing DNS name)
 
 ---
 
@@ -636,11 +636,11 @@ pwd
 # Linux Active Directory Domain Join - Technical Documentation
 
 ## Overview
-Documentation of joining RHEL-based web server (web01-yourname) to Windows 
+Documentation of joining RHEL-based web server (web01) to Windows 
 Active Directory domain (DanielR.local).
 
 ## Environment
-- **Linux Server**: web01-yourname (10.0.5.10)
+- **Linux Server**: web01 (10.0.5.10)
 - **Domain**: DanielR.local
 - **Domain Controller**: ad02 (10.0.5.6)
 - **OS**: Red Hat Enterprise Linux 8/9 (or CentOS Stream)
@@ -698,7 +698,7 @@ Step-by-step documentation of Apache (httpd) installation, configuration,
 and firewall setup on RHEL-based system.
 
 ## Environment
-- **Server**: web01-yourname (10.0.5.10)
+- **Server**: web01 (10.0.5.10)
 - **OS**: Red Hat Enterprise Linux 8/9
 - **Web Server**: Apache HTTP Server (httpd)
 
@@ -760,7 +760,7 @@ sudo firewall-cmd --permanent --add-port=443/tcp
 ### Local Testing
 ```bash
 curl http://localhost
-curl http://web01-yourname.DanielR.local
+curl http://web01.DanielR.local
 ```
 
 ### Remote Testing
@@ -845,7 +845,7 @@ sudo tail -f /var/log/httpd/error_log
 
 # Network testing
 ping -c 4 ad02.DanielR.local
-nslookup web01-yourname.DanielR.local
+nslookup web01.DanielR.local
 curl http://localhost
 
 # Firewall management
@@ -980,7 +980,6 @@ curl http://localhost/phptest.php
 
 ## Notes
 
-- Replace `yourname` with your actual name throughout the configuration
 - Replace `username` with your actual username
 - Ensure DNS is properly configured before attempting domain join
 - Time synchronization is critical for Kerberos authentication
