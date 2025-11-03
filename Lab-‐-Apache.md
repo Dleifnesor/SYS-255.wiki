@@ -15,7 +15,8 @@
 
 This lab guides you through setting up a RHEL-based web server with the following configurations:
 
-- **Server Name**: web01-DanielR
+- **Server Name**: web02
+- **Username**: DanielR
 - **IP Address**: 10.0.5.10
 - **Domain**: DanielR.local
 - **Domain Controller**: 10.0.5.6
@@ -34,7 +35,7 @@ This lab guides you through setting up a RHEL-based web server with the followin
 
 ```bash
 # Set the hostname
-sudo hostnamectl set-hostname web01
+sudo hostnamectl set-hostname web02
 
 # Verify the change
 hostnamectl
@@ -49,8 +50,8 @@ sudo nano /etc/hosts
 
 Add the following entries:
 ```
-10.0.5.10    web01.DanielR.local    web01
-10.0.5.6     ad02.DanielR.local              ad02
+10.0.5.10    web02.DanielR.local    web02
+10.0.5.6     ad02.DanielR.local     ad02
 ```
 
 ### 3. Configure DNS Resolution
@@ -69,7 +70,7 @@ search DanielR.local
 ### 4. Create Named Sudo User (if not already created)
 
 ```bash
-# Create user (replace 'username' with your name)
+# Create user
 sudo useradd -m DanielR
 
 # Set password
@@ -236,7 +237,7 @@ sudo systemctl status httpd
 
 From Windows workstation:
 1. Open web browser
-2. Navigate to: `http://web01` or `http://web01.DanielR.local`
+2. Navigate to: `http://web02` or `http://web02.DanielR.local`
 3. You should see the default Apache test page
 
 **Provide screenshot showing the default Apache page with hostname in address bar.**
@@ -258,12 +259,12 @@ Add the following content:
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Welcome to web01</title>
+    <title>Welcome to web02</title>
 </head>
 <body>
-    <h1>Welcome to web01.DanielR.local</h1>
+    <h1>Welcome to web02.DanielR.local</h1>
     <p>Apache HTTP Server is running successfully!</p>
-    <p>Hostname: web01</p>
+    <p>Hostname: web02</p>
     <p>Domain: DanielR.local</p>
 </body>
 </html>
@@ -281,7 +282,7 @@ sudo systemctl restart httpd
 **Task**: Browse to web01 by hostname and display custom page.
 
 From Windows workstation:
-1. Refresh browser at: `http://web01`
+1. Refresh browser at: `http://web02`
 2. You should see your custom welcome message
 
 **Provide screenshot showing:**
@@ -333,7 +334,7 @@ sudo nano /var/www/html/test.php
 <!DOCTYPE html>
 <html>
 <head>
-    <title>PHP Test - web01</title>
+    <title>PHP Test - web02</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -401,7 +402,7 @@ sudo systemctl status httpd
 **Task**: Display PHP code and rendered output.
 
 From Windows workstation:
-1. Navigate to: `http://web01/test.php`
+1. Navigate to: `http://web02/test.php`
 2. Verify PHP information is displayed correctly
 
 **Provide screenshot showing:**
@@ -480,8 +481,11 @@ DanielR.local
 ### 4. Join the Domain
 
 ```bash
-# Join the domain (replace 'administrator' with your domain admin username)
+# Join the domain
 sudo realm join --user=administrator@DanielR.local DanielR.local
+
+# Or if you have a different admin account
+# sudo realm join --user=DanielR@DanielR.local DanielR.local
 
 # Enter the domain administrator password when prompted
 ```
@@ -562,7 +566,7 @@ sudo authselect select sssd with-mkhomedir --force
 ### 8. Allow Domain Users SSH Access (Optional)
 
 ```bash
-# Allow specific domain users or groups
+# Allow specific domain user
 sudo realm permit DanielR@DanielR.local
 
 # Or allow all domain users
@@ -582,11 +586,11 @@ sudo realm permit -g 'Domain Admins@DanielR.local'
 # Logout from current session
 exit
 
-# SSH to web01 as domain user
+# SSH to web02 as domain user
 ssh DanielR@DanielR.local@10.0.5.10
 
 # Or use fully qualified username
-ssh 'DanielR@DanielR.local'@web01.DanielR.local
+ssh 'DanielR@DanielR.local'@web02.DanielR.local
 ```
 
 **Once logged in, execute**:
@@ -602,9 +606,9 @@ pwd
 ```
 
 **Provide screenshot showing**:
-- SSH login prompt with domain username
+- SSH login prompt with domain username (DanielR@DanielR.local)
 - Output of `id` command (showing domain groups)
-- Output of `whoami` command (showing domain\username)
+- Output of `whoami` command (showing DanielR@DanielR.local)
 - Output of `pwd` command (showing /home/DanielR@DanielR.local)
 
 ---
@@ -616,13 +620,13 @@ pwd
 **On Domain Controller (ad02)**:
 1. Open **Active Directory Users and Computers** (dsa.msc)
 2. Navigate to: **DanielR.local** → **Computers**
-3. Locate **web01** in the computer list
+3. Locate **web02** in the computer list
 
 **Provide screenshot showing**:
 - Active Directory Users and Computers window
 - Computers container expanded
-- web01 computer object visible
-- Properties of web01 (optional, showing DNS name)
+- web02 computer object visible
+- Properties of web02 (optional, showing DNS name)
 
 ---
 
@@ -636,11 +640,11 @@ pwd
 # Linux Active Directory Domain Join - Technical Documentation
 
 ## Overview
-Documentation of joining RHEL-based web server (web01) to Windows 
+Documentation of joining RHEL-based web server (web02) to Windows 
 Active Directory domain (DanielR.local).
 
 ## Environment
-- **Linux Server**: web01 (10.0.5.10)
+- **Linux Server**: web02 (10.0.5.10)
 - **Domain**: DanielR.local
 - **Domain Controller**: ad02 (10.0.5.6)
 - **OS**: Red Hat Enterprise Linux 8/9 (or CentOS Stream)
@@ -698,7 +702,7 @@ Step-by-step documentation of Apache (httpd) installation, configuration,
 and firewall setup on RHEL-based system.
 
 ## Environment
-- **Server**: web01 (10.0.5.10)
+- **Server**: web02 (10.0.5.10)
 - **OS**: Red Hat Enterprise Linux 8/9
 - **Web Server**: Apache HTTP Server (httpd)
 
@@ -760,7 +764,7 @@ sudo firewall-cmd --permanent --add-port=443/tcp
 ### Local Testing
 ```bash
 curl http://localhost
-curl http://web01.DanielR.local
+curl http://web02.DanielR.local
 ```
 
 ### Remote Testing
@@ -845,7 +849,7 @@ sudo tail -f /var/log/httpd/error_log
 
 # Network testing
 ping -c 4 ad02.DanielR.local
-nslookup web01.DanielR.local
+nslookup web02.DanielR.local
 curl http://localhost
 
 # Firewall management
@@ -980,7 +984,9 @@ curl http://localhost/phptest.php
 
 ## Notes
 
-- Replace `username` with your actual username
+- **Server hostname**: web02
+- **Username**: DanielR
+- **Domain**: DanielR.local
 - Ensure DNS is properly configured before attempting domain join
 - Time synchronization is critical for Kerberos authentication
 - Always test configurations after making changes
