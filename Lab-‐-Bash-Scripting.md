@@ -43,7 +43,7 @@ SSH into your Linux server from wks01 as a named Linux user (as opposed to a dom
 
 ```bash
 # SSH from Windows client
-ssh yourusername@web01-daniel
+ssh DanielR@web02
 
 # Elevate to root
 su -
