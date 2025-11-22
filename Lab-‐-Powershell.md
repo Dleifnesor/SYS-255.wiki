@@ -46,7 +46,7 @@ Set-Alias -Name ifconfig -Value ipconfig
 ### **Deliverable 1**
 
 Create and demonstrate your own alias other than `ifconfig`. Provide a screenshot of the alias creation syntax and execution.
-
+i
 **Example:**
 ```powershell
 Set-Alias -Name <your-alias> -Value <actual-command>
